@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting Eligibility</title>
+</head>
+
+<body>
+
+    <h2>Voting Eligibility Check</h2>
+
+    <form action="VotingServlet" method="post">
+
+        Enter Name:
+        <input type="text" name="name" required>
+
+        <br><br>
+
+        Enter Age:
+        <input type="number" name="age" required>
+
+        <br><br>
+
+        <input type="submit" value="Check Eligibility">
+
+    </form>
+
+</body>
+</html>
+
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet("/VotingServlet")
+public class VotingServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
+                          throws ServletException, IOException {
+
+        response.setContentType("text/html");
+
+        PrintWriter out = response.getWriter();
+
+        String name = request.getParameter("name");
+
+        int age = Integer.parseInt(request.getParameter("age"));
+
+        out.println("<h2>Voting Eligibility</h2>");
+
+        out.println("Name: " + name + "<br>");
+
+        if (age >= 18) {
+            out.println("Eligible for Voting");
+        } else {
+            out.println("Not Eligible for Voting");
+        }
+    }
+}
